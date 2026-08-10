@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Verma — Software Engineer & MCA Student</title>
+  <meta name="description" content="Portfolio of Priyanshu Verma — Software Engineer & MCA student building AI-powered web applications." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="gold">
+
+  <!-- ═══════════ TOP BAR ═══════════ -->
+  <header class="topbar">
+    <div class="topbar-logo">
+      <span class="logo-dot"></span>
+      <span class="logo-text">priyanshu.dev</span>
+    </div>
+
+    <!-- Quick Utilities: Command Palette Trigger & Theme Switcher -->
+    <div class="topbar-center">
+      <button class="cmd-trigger" id="cmd-trigger" title="Command Palette (Ctrl + K)">
+        <i data-lucide="search" class="icon-xs"></i>
+        <span>Search / Commands</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+
+    <nav class="topbar-nav">
+      <!-- Theme Switcher Dots -->
+      <div class="theme-switcher" title="Change Theme Accent">
+        <button class="theme-dot gold active" data-set-theme="gold"></button>
+        <button class="theme-dot cyan" data-set-theme="cyan"></button>
+        <button class="theme-dot green" data-set-theme="green"></button>
+        <button class="theme-dot purple" data-set-theme="purple"></button>
+      </div>
+
+      <a href="mailto:priyanshutu1520@gmail.com" class="topbar-link">
+        <i data-lucide="mail" class="icon-sm"></i>
+        <span>Email</span>
+      </a>
+      <a href="https://linkedin.com/in/priyanshuverma7" target="_blank" rel="noopener" class="topbar-link">
+        <i data-lucide="linkedin" class="icon-sm"></i>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/PriyanshuSayss" target="_blank" rel="noopener" class="topbar-link">
+        <i data-lucide="github" class="icon-sm"></i>
+        <span>GitHub</span>
+      </a>
+    </nav>
+    <button class="topbar-menu" id="topbar-menu" aria-label="Menu">
+      <i data-lucide="menu"></i>
+    </button>
+  </header>
+
+  <!-- ═══════════ MOBILE NAV OVERLAY ═══════════ -->
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-links">
+      <button class="mobile-link" id="mobile-search-btn">
+        <i data-lucide="search"></i> Command Palette (Ctrl+K)
+      </button>
+      <a href="mailto:priyanshutu1520@gmail.com" class="mobile-link">
+        <i data-lucide="mail"></i> Email
+      </a>
+      <a href="https://linkedin.com/in/priyanshuverma7" target="_blank" rel="noopener" class="mobile-link">
+        <i data-lucide="linkedin"></i> LinkedIn
+      </a>
+      <a href="https://github.com/PriyanshuSayss" target="_blank" rel="noopener" class="mobile-link">
+        <i data-lucide="github"></i> GitHub
+      </a>
+      <a href="tel:+918171176263" class="mobile-link">
+        <i data-lucide="phone"></i> +91-8171176263
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══════════ BENTO GRID ═══════════ -->
+  <main class="bento-grid">
+
+    <!-- ── HERO CARD ── -->
+    <div class="card card-hero" data-tilt>
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-label">Software Engineer &amp; MCA Student</p>
+        <h1 class="hero-name">Priyanshu<br/><span class="accent-text">Verma</span></h1>
+        <div class="hero-typed">
+          <span class="typed-prefix">&gt;&nbsp;</span>
+          <span class="typed-text" id="typed-text"></span>
+          <span class="typed-cursor"></span>
+        </div>
+        <div class="hero-actions">
+          <a href="#card-projects" class="btn-primary-accent">
+            <i data-lucide="layers" class="icon-sm"></i> Explore Work
+          </a>
+          <button class="btn-ghost" id="quick-message-btn">
+            <i data-lucide="message-square" class="icon-sm"></i> Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STATUS CARD ── -->
+    <div class="card card-status" data-tilt>
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        <span>Open to Work</span>
+      </div>
+      <p class="status-role">MCA Student</p>
+      <p class="status-place">Lovely Professional University</p>
+      <div class="status-divider"></div>
+      <p class="status-seeking">Seeking Software Engineer roles</p>
+    </div>
+
+    <!-- ── CLOCK CARD ── -->
+    <div class="card card-clock" data-tilt>
+      <div class="clock-time" id="clock-time">00:00</div>
+      <div class="clock-date" id="clock-date">Loading...</div>
+      <div class="clock-location">
+        <i data-lucide="map-pin" class="icon-xs"></i>
+        <span>Punjab, India</span>
+      </div>
+      <div class="clock-tz">IST (UTC+5:30)</div>
+    </div>
+
+    <!-- ── ABOUT CARD ── -->
+    <div class="card card-about" data-tilt>
+      <div class="card-label">
+        <i data-lucide="user" class="icon-sm"></i>
+        <span>About</span>
+      </div>
+      <p class="about-text">
+        Results-driven Software Engineer pursuing <strong>MCA at Lovely Professional University</strong>.
+        I architect <strong>AI-powered platforms</strong>, build responsive web apps with
+        <strong>React.js, Angular &amp; TypeScript</strong>, and integrate third-party APIs with
+        scalable backend &amp; storage solutions.
+      </p>
+      <p class="about-text">
+        Published researcher in AI-driven waste management with a paper presented at a
+        <strong>national Research Conclave</strong>. Passionate about shipping production-grade software.
+      </p>
+    </div>
+
+    <!-- ── TECH STACK CARD ── -->
+    <div class="card card-tech" data-tilt>
+      <div class="card-label">
+        <i data-lucide="cpu" class="icon-sm"></i>
+        <span>Technical Stack &amp; Technologies</span>
+        <span class="filter-tip">(click any tag to filter projects)</span>
+      </div>
+
+      <!-- Categorized Tech Matrix Grid -->
+      <div class="tech-matrix-grid" id="tech-cloud">
+        
+        <!-- Category 1: Frontend -->
+        <div class="tech-group">
+          <div class="tech-group-title">
+            <i data-lucide="layout" class="icon-xs"></i>
+            <span>Frontend &amp; Frameworks</span>
+          </div>
+          <div class="tech-tags-list">
+            <span class="tech-pill active" data-filter="all">All</span>
+            <span class="tech-pill" data-filter="React.js"><i data-lucide="code" class="icon-xs"></i> React.js</span>
+            <span class="tech-pill" data-filter="Angular"><i data-lucide="layers" class="icon-xs"></i> Angular</span>
+            <span class="tech-pill" data-filter="TypeScript"><i data-lucide="file-code" class="icon-xs"></i> TypeScript</span>
+            <span class="tech-pill" data-filter="RxJS"><i data-lucide="zap" class="icon-xs"></i> RxJS</span>
+            <span class="tech-pill" data-filter="Tailwind CSS"><i data-lucide="palette" class="icon-xs"></i> Tailwind CSS</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Backend & Database -->
+        <div class="tech-group">
+          <div class="tech-group-title">
+            <i data-lucide="server" class="icon-xs"></i>
+            <span>Backend &amp; Databases</span>
+          </div>
+          <div class="tech-tags-list">
+            <span class="tech-pill" data-filter="Node.js"><i data-lucide="check-circle-2" class="icon-xs"></i> Node.js (Cert)</span>
+            <span class="tech-pill" data-filter="REST APIs"><i data-lucide="globe" class="icon-xs"></i> REST APIs</span>
+            <span class="tech-pill" data-filter="MongoDB"><i data-lucide="database" class="icon-xs"></i> MongoDB</span>
+            <span class="tech-pill" data-filter="MySQL"><i data-lucide="hard-drive" class="icon-xs"></i> MySQL</span>
+            <span class="tech-pill" data-filter="IndexedDB"><i data-lucide="archive" class="icon-xs"></i> IndexedDB</span>
+          </div>
+        </div>
+
+        <!-- Category 3: AI & Programming Languages -->
+        <div class="tech-group">
+          <div class="tech-group-title">
+            <i data-lucide="brain" class="icon-xs"></i>
+            <span>AI/ML &amp; Languages</span>
+          </div>
+          <div class="tech-tags-list">
+            <span class="tech-pill" data-filter="AI/ML"><i data-lucide="sparkles" class="icon-xs"></i> AI/ML Concepts</span>
+            <span class="tech-pill" data-filter="JavaScript"><i data-lucide="file-json" class="icon-xs"></i> JavaScript</span>
+            <span class="tech-pill" data-filter="C++"><i data-lucide="terminal" class="icon-xs"></i> C++</span>
+            <span class="tech-pill" data-filter="C"><i data-lucide="binary" class="icon-xs"></i> C</span>
+            <span class="tech-pill" data-filter="Vite"><i data-lucide="box" class="icon-xs"></i> Vite / Git</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── EDUCATION CARD ── -->
+    <div class="card card-edu" data-tilt>
+      <div class="card-label">
+        <i data-lucide="graduation-cap" class="icon-sm"></i>
+        <span>Education &amp; Certifications</span>
+      </div>
+      <div class="edu-timeline">
+        <div class="edu-item current">
+          <div class="edu-marker"></div>
+          <div class="edu-info">
+            <span class="edu-years">2025 – Present</span>
+            <h4>Master of Computer Applications (MCA)</h4>
+            <p>Lovely Professional University, Punjab</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-marker"></div>
+          <div class="edu-info">
+            <span class="edu-years">2023 – 2025</span>
+            <h4>BCA — CGPA 8.00</h4>
+            <p>Lovely Professional University, Punjab</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-marker"></div>
+          <div class="edu-info">
+            <span class="edu-years">2021 – 2023</span>
+            <h4>Class XII — 75%</h4>
+            <p>KV BHEL, Haridwar</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-marker"></div>
+          <div class="edu-info">
+            <span class="edu-years">2020 – 2021</span>
+            <h4>Class X — 83%</h4>
+            <p>KV BHEL, Haridwar</p>
+          </div>
+        </div>
+      </div>
+      <div class="certs-list">
+        <div class="cert-badge">
+          <i data-lucide="badge-check" class="icon-xs"></i>
+          <span>Node.js Backend Dev — LinkedIn Learning</span>
+        </div>
+        <div class="cert-badge">
+          <i data-lucide="badge-check" class="icon-xs"></i>
+          <span>AI Crash Course — Udemy</span>
+        </div>
+        <div class="cert-badge">
+          <i data-lucide="badge-check" class="icon-xs"></i>
+          <span>C Programming — Coursera</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROJECTS CARD ── -->
+    <div class="card card-projects" id="card-projects">
+      <div class="card-label">
+        <i data-lucide="folder-kanban" class="icon-sm"></i>
+        <span>Featured Projects</span>
+        <span class="scroll-hint">
+          <i data-lucide="mouse-pointer-click" class="icon-xs"></i> click card for demo &amp; details
+        </span>
+      </div>
+      <div class="projects-scroll" id="projects-scroll">
+
+        <!-- Project 1 -->
+        <article class="proj-item" data-project-id="smartwaste" data-tags="React.js,TypeScript,Vite,AI/ML,Tailwind CSS,REST APIs">
+          <div class="proj-accent" style="background:#6366f1"></div>
+          <div class="proj-header">
+            <i data-lucide="recycle"></i>
+            <span class="proj-date">Apr 2026</span>
+          </div>
+          <h4 class="proj-title">Smart Waste Hub</h4>
+          <p class="proj-sub">AI-Driven Waste Segregation</p>
+          <p class="proj-desc">
+            AI-powered waste management with automated segregation, compliance scoring,
+            geotagged reporting &amp; gamified role-based dashboards. Research paper presented at
+            national conclave.
+          </p>
+          <div class="proj-tags">
+            <span>React.js</span><span>TypeScript</span><span>Vite</span><span>AI/ML</span>
+          </div>
+          <button class="proj-open-btn">Live Interactive Demo &rarr;</button>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="proj-item" data-project-id="pricetracker" data-tags="Angular,TypeScript,RxJS,REST APIs,HTML5,CSS3">
+          <div class="proj-accent" style="background:#f59e0b"></div>
+          <div class="proj-header">
+            <i data-lucide="trending-up"></i>
+            <span class="proj-date">Nov 2025</span>
+          </div>
+          <h4 class="proj-title">Price Tracker</h4>
+          <p class="proj-sub">Real-Time Ticket Prices</p>
+          <p class="proj-desc">
+            Real-time ticket price tracking with Angular, RxJS observables, reactive routing,
+            and zero-reload async data handling across devices.
+          </p>
+          <div class="proj-tags">
+            <span>Angular</span><span>TypeScript</span><span>RxJS</span><span>REST APIs</span>
+          </div>
+          <button class="proj-open-btn">Live Interactive Demo &rarr;</button>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="proj-item" data-project-id="monk" data-tags="JavaScript,CSS3,MongoDB,REST APIs,HTML5">
+          <div class="proj-accent" style="background:#ec4899"></div>
+          <div class="proj-header">
+            <i data-lucide="music"></i>
+            <span class="proj-date">2025</span>
+          </div>
+          <h4 class="proj-title">MONK</h4>
+          <p class="proj-sub">Music Streaming Platform</p>
+          <p class="proj-desc">
+            Full-featured music streaming with glassmorphism UI, iTunes API, local MP3 uploads,
+            custom playlists, shuffle/repeat, Up Next queue &amp; listen history.
+          </p>
+          <div class="proj-tags">
+            <span>JavaScript</span><span>CSS3</span><span>MongoDB</span><span>iTunes API</span>
+          </div>
+          <button class="proj-open-btn">Live Interactive Demo &rarr;</button>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="proj-item" data-project-id="agritech" data-tags="React.js,JavaScript,HTML5,CSS3">
+          <div class="proj-accent" style="background:#10b981"></div>
+          <div class="proj-header">
+            <i data-lucide="sprout"></i>
+            <span class="proj-date">Apr 2025</span>
+          </div>
+          <h4 class="proj-title">AgriTech Store</h4>
+          <p class="proj-sub">Smart Agriculture E-Commerce</p>
+          <p class="proj-desc">
+            Responsive e-commerce platform for smart agricultural tools with dynamic listings,
+            component-based architecture &amp; React Router navigation.
+          </p>
+          <div class="proj-tags">
+            <span>React.js</span><span>React Router</span><span>JavaScript</span>
+          </div>
+          <button class="proj-open-btn">Live Interactive Demo &rarr;</button>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="proj-item" data-project-id="hostel" data-tags="HTML5,CSS3,JavaScript">
+          <div class="proj-accent" style="background:#06b6d4"></div>
+          <div class="proj-header">
+            <i data-lucide="building-2"></i>
+            <span class="proj-date">Nov 2024</span>
+          </div>
+          <h4 class="proj-title">Hostel Manager</h4>
+          <p class="proj-sub">Hostel Management System</p>
+          <p class="proj-desc">
+            Web-based hostel operations system — room allocation, fee management, and
+            maintenance requests through a clean admin dashboard.
+          </p>
+          <div class="proj-tags">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+          </div>
+          <button class="proj-open-btn">Live Interactive Demo &rarr;</button>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── TERMINAL CARD ── -->
+    <div class="card card-terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="terminal-title">visitor@priyanshu ~ zsh</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-output" id="terminal-output">
+          <p class="term-line"><span class="term-accent">→</span> Welcome to my portfolio terminal!</p>
+          <p class="term-line"><span class="term-muted">  Type</span> <span class="term-cmd">help</span> <span class="term-muted">to see available commands.</span></p>
+          <p class="term-line">&nbsp;</p>
+        </div>
+        <div class="terminal-input-row">
+          <span class="term-prompt"><span class="term-accent">➜</span> <span class="term-cyan">~</span></span>
+          <input
+            type="text"
+            id="terminal-input"
+            class="terminal-input"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="type a command..."
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ACHIEVEMENTS CARD ── -->
+    <div class="card card-achieve" data-tilt>
+      <div class="card-label">
+        <i data-lucide="trophy" class="icon-sm"></i>
+        <span>Achievements</span>
+      </div>
+      <div class="achieve-list">
+        <div class="achieve-item">
+          <div class="achieve-icon research">
+            <i data-lucide="book-open" class="icon-sm"></i>
+          </div>
+          <div>
+            <h4>Published Researcher</h4>
+            <p>AI-Based Smart Waste Segregation — National Research Conclave, Apr 2026</p>
+          </div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-icon sports">
+            <i data-lucide="medal" class="icon-sm"></i>
+          </div>
+          <div>
+            <h4>Bronze Medal</h4>
+            <p>State-Level Basketball Tournament — KVS Regional Games, Jan 2019</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONNECT CARD ── -->
+    <div class="card card-connect" data-tilt>
+      <div class="card-label">
+        <i data-lucide="link" class="icon-sm"></i>
+        <span>Connect</span>
+      </div>
+      <div class="connect-links">
+        <a href="mailto:priyanshutu1520@gmail.com" class="connect-btn">
+          <i data-lucide="mail"></i>
+          <span>Email</span>
+        </a>
+        <a href="tel:+918171176263" class="connect-btn">
+          <i data-lucide="phone"></i>
+          <span>Phone</span>
+        </a>
+        <a href="https://linkedin.com/in/priyanshuverma7" target="_blank" rel="noopener" class="connect-btn">
+          <i data-lucide="linkedin"></i>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/PriyanshuSayss" target="_blank" rel="noopener" class="connect-btn">
+          <i data-lucide="github"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+      <div class="connect-email-full">priyanshutu1520@gmail.com</div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════ MODALS ═══════════ -->
+
+  <!-- 1. PROJECT PREVIEW MODAL -->
+  <div class="modal-overlay" id="project-modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close"><i data-lucide="x"></i></button>
+      <div id="modal-content">
+        <!-- Dynamic content injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. COMMAND PALETTE MODAL (Ctrl + K) -->
+  <div class="modal-overlay" id="cmd-modal" aria-hidden="true">
+    <div class="cmd-box">
+      <div class="cmd-header">
+        <i data-lucide="search" class="icon-sm"></i>
+        <input type="text" id="cmd-input" placeholder="Type a command or search (e.g., 'React', 'Email', 'MCA', 'Waste')..." autocomplete="off" />
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results">
+        <!-- Search suggestions injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. QUICK MESSAGE MODAL -->
+  <div class="modal-overlay" id="msg-modal" aria-hidden="true">
+    <div class="modal-box message-box">
+      <button class="modal-close" id="msg-close"><i data-lucide="x"></i></button>
+      <h3 class="modal-heading"><i data-lucide="send" class="icon-sm accent-text"></i> Send Quick Message</h3>
+      <p class="modal-sub">Direct ping to Priyanshu's email inbox.</p>
+
+      <form id="msg-form" onsubmit="return false;">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="msg-name" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" id="msg-email" placeholder="john@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="msg-text" rows="4" placeholder="Hi Priyanshu, we'd like to discuss a role..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary-accent full-width" id="msg-submit">
+          <span>Send Message</span>
+        </button>
+      </form>
+      <div class="msg-status" id="msg-status"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <p>Built with <span class="accent-text">☕ &amp; Code</span> by Priyanshu Verma &middot; MCA Student @ LPU &middot; 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
